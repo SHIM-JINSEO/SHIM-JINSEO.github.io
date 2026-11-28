@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Smile, Coffee, Compass, BookOpen, Atom } from "lucide-react";
+import { Smile, Coffee, Flag, BookOpen, Atom } from "lucide-react";
 
 export const Route = createFileRoute("/FunFacts/")({
   component: RouteComponent,
@@ -24,17 +24,17 @@ function RouteComponent() {
       bg: "bg-amber-500/10",
     },
     {
-      title: "Geometry in Art & Nature",
+      title: "Formula 1",
       description:
-        "I find symmetrical patterns and fractal structures in nature fascinating, which also fuels my research interest in geometric deep learning.",
-      icon: Compass,
-      color: "text-indigo-500",
-      bg: "bg-indigo-500/10",
+        "I follow Formula 1 closely. I love the strategy calls, the engineering behind the cars, and the race-day drama on track.",
+      icon: Flag,
+      color: "text-red-500",
+      bg: "bg-red-500/10",
     },
     {
-      title: "Science Fiction",
+      title: "Books on Cosmos & Ideas",
       description:
-        "A huge fan of speculative fiction exploring AI, space exploration, and hard-science concepts. Hit me up for book recommendations!",
+        "I enjoy books like Carl Sagan's Cosmos and works on the history of philosophy, exploring how we came to understand the universe and ourselves.",
       icon: BookOpen,
       color: "text-rose-500",
       bg: "bg-rose-500/10",

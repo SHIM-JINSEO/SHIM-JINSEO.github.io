@@ -22,9 +22,9 @@ function Index() {
       bg: "bg-blue-500/10",
     },
     {
-      title: "Symmetry & Geometry in ML",
+      title: "Symmetry & Geometry",
       description:
-        "Incorporating geometric priors and symmetry groups into neural representations for better generalization.",
+        "Geometric Deep Learning: designing equivariant and invariant architectures that respect the symmetry groups and geometric structure (graphs, manifolds, groups) underlying the data.",
       icon: Code,
       color: "text-indigo-500",
       bg: "bg-indigo-500/10",
@@ -40,6 +40,12 @@ function Index() {
   ];
 
   const news = [
+    {
+      date: "Nov 2026",
+      title: "ICLR-2027 Submission",
+      description:
+        "A paper I co-authored (2nd author) is currently under double-blind review at ICLR 2027.",
+    },
     {
       date: "Jan 2026",
       title: "AAAI-2026 Selection",

@@ -2,12 +2,38 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Calendar, Users } from "lucide-react";
 import AAAI from "@/assets/AAAI.png";
 import NeurIPS from "@/assets/NeurIPS.png";
+import ICLR from "@/assets/ICLR.png";
 
 export const Route = createFileRoute("/Publication/")({
   component: RouteComponent,
 });
 
-const PublicationData = [
+type Publication = {
+  title: string;
+  authors: string[];
+  venue: string;
+  details: string;
+  year: string;
+  image: string;
+  link?: string;
+  badge: string;
+  badgeColor: string;
+};
+
+const PublicationData: Publication[] = [
+  {
+    // Double-blind review: title and co-authors are withheld until the decision.
+    title: "Title withheld during double-blind review",
+    authors: ["Jinseo Shim (2nd author)"],
+    venue: "ICLR 2027 (Under Review)",
+    details:
+      "Conference paper currently under double-blind review at the International Conference on Learning Representations. Details will be updated after the review period.",
+    year: "2026",
+    image: ICLR,
+    badge: "Under Review",
+    badgeColor:
+      "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800",
+  },
   {
     title: "Cylindrical Lattice Embedding for Program Induction",
     authors: ["Jinseo Shim"],
@@ -83,18 +109,24 @@ function RouteComponent() {
                 </span>
               </div>
 
-              <h3 className="text-lg font-bold text-foreground hover:text-blue-500 transition-colors duration-200">
-                <a href={pub.link} target="_blank" rel="noopener noreferrer">
+              {pub.link ? (
+                <h3 className="text-lg font-bold text-foreground hover:text-blue-500 transition-colors duration-200">
+                  <a href={pub.link} target="_blank" rel="noopener noreferrer">
+                    {pub.title}
+                  </a>
+                </h3>
+              ) : (
+                <h3 className="text-lg font-bold text-muted-foreground italic">
                   {pub.title}
-                </a>
-              </h3>
+                </h3>
+              )}
 
               {/* Authors List */}
               <div className="flex items-start gap-1.5 text-sm text-muted-foreground">
                 <Users className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground/80" />
                 <p className="leading-relaxed">
                   {pub.authors.map((author, i) => {
-                    const isSelf = author === "Jinseo Shim";
+                    const isSelf = author.startsWith("Jinseo Shim");
                     return (
                       <span key={i}>
                         {isSelf ? (
@@ -120,6 +152,7 @@ function RouteComponent() {
               </p>
 
               {/* Action Links */}
+              {pub.link && (
               <div className="pt-2">
                 <a
                   href={pub.link}
@@ -131,6 +164,7 @@ function RouteComponent() {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
+              )}
             </div>
           </div>
         ))}

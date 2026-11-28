@@ -9,6 +9,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// CV link is temporarily hidden. Set to true to show it again.
+const SHOW_CV = false;
+
 export default function Navbar() {
   const activeLinkStyle = {
     className: "text-blue-500 font-semibold dark:text-blue-400",
@@ -48,13 +51,15 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <a
-            href="/cv.pdf"
-            download
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
-          >
-            CV
-          </a>
+          {SHOW_CV && (
+            <a
+              href="/cv.pdf"
+              download
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+            >
+              CV
+            </a>
+          )}
         </div>
 
         {/* Mobile Navigation */}
@@ -79,15 +84,17 @@ export default function Navbar() {
                     </Link>
                   </DropdownMenuItem>
                 ))}
-                <DropdownMenuItem asChild>
-                  <a
-                    href="/cv.pdf"
-                    download
-                    className="w-full cursor-pointer text-foreground"
-                  >
-                    CV
-                  </a>
-                </DropdownMenuItem>
+                {SHOW_CV && (
+                  <DropdownMenuItem asChild>
+                    <a
+                      href="/cv.pdf"
+                      download
+                      className="w-full cursor-pointer text-foreground"
+                    >
+                      CV
+                    </a>
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
